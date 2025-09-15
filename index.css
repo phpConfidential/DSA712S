@@ -1,0 +1,126 @@
+/*Remove padding and margin from all elemets*/
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body 
+{
+    font-family: 'Open Sans', sans-serif;
+}
+/**/
+.top-section
+{
+    display: flex;
+    justify-content: space-between;
+    background-color: rgba(0,0,255,0.90);
+    color: white;
+    padding: 3%;
+}
+.main-area
+{
+    display: flex;
+    justify-content: start;
+    width: 100%;
+}
+/*Style the tab button parent*/
+.tab-button-parent
+{
+    width: 20%;
+}
+.tab-button-parent button, .management-buttons-parent button
+{
+    display: block;
+    width: 100%;
+    padding: 3%;
+    border: none;
+    outline: none;
+    text-align: left;
+    transition-duration: background-color;
+    transition-duration: 1s;
+    transition-timing-function: ease;
+}
+.tab-button-parent button:hover, .management-buttons-parent button:hover
+{
+    background-color: rgba(0,0,255,1);
+    color: white;
+}
+/*Active tab button class*/
+.active
+{
+    background-color: burlywood;
+}
+.asset-component-buttons, .display-components, .submit-results, .management-buttons-parent, .asset-filter-parameter
+{
+    display: flex;
+    justify-content: space-between;
+}
+.asset-component-buttons div, .display-components div, .submit-results div, .management-buttons-parent div, .asset-filter-parameter div
+{
+    width: 50%;
+}
+.asset-component-buttons button, .display-components button, .submit-results button, .management-buttons-parent button
+{
+    width: 100%;
+}
+.tab-content-parent
+{
+    margin-left: 10%;
+    width: 80%;
+    margin-right: 15%;
+
+}
+.tab-content-child
+{
+    width: 100%;
+    display: none;
+}
+
+/*Full width of all child elements*/
+.tab-content-child input, select
+{
+    width: 100%;
+}
+
+/*Style the submit results*/
+.submit-results
+{
+    display: none;
+}
+/*Style the close results button*/
+.close-results button
+{
+    background-color: red;
+    color: white;
+    border: none;
+}
+
+
+
+
+
+
+
+
+/*Style the table*/
+table
+{
+    width: 100%;
+    border-collapse: collapse;
+    padding: 1%;
+}
+th
+{
+    background-color: burlywood;
+    text-align: left;
+    padding: 1%;
+}
+tbody td
+{
+    text-transform: capitalize;
+}
+/*Hide */
+#filter-input-parent
+{
+    display: none;
+}

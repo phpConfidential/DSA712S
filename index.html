@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCI ssets | Home</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script src="./index.js"></script>
+</head>
+<body>
+    <div class="top-section">
+        <!--NUST Logo-->
+        <div>
+            <h1>Namibia University of Science and Technology</h1>
+        </div>
+
+        <div>
+            <h1>Asset Management System</h1>
+        </div>
+    </div>
+
+    <div class="main-area">
+        <!--Task list-->
+        <div class="tab-button-parent">
+            <button class="action-button" id="new-asset">Create new asset</button>
+            <button class="action-button" id="view-all-assets">View all assets</button>
+            <button class="action-button" id="asset-query">Asset queries</button>
+            <button class="action-button" id="asset-management">Asset management</button>
+        </div>
+
+        <div class="tab-content-parent">
+            <!--Tab content child add new asset-->
+            <div class="tab-content-child" id="new-asset">
+                <form action="" method="post" id="new-asset-form">
+                    <div class="task-name">
+                        <h1>Add New Assets</h1>
+                    </div>
+                
+                    <!--Asset ID-->
+                    <div>
+                        <label for="assetTag">Asset ID</label><br>
+                        <input type="text" name="id" id="" placeholder="Enter asset Tag here..." class="asset-detail">
+                    </div>
+                    
+                    <!--Asset name-->
+                    <div>
+                        <label for="assetName">Asset Name</label><br>
+                        <input type="text" name="name" id="" placeholder="Enter asset name here..." class="asset-detail">
+                    </div>
+
+                    <!--Faculty name-->
+                    <div>
+                        <label for="faculty">Asset Faculty</label><br>
+                        <select name="faculty" id="select-faculty" onchange="showDepartments()" class="asset-detail">
+                            <option value=""></option>
+                            <option value="computing">Faculty of Computing and Informatics</option>
+                            <option value="engineering">Engineering</option>
+                            <option value="math">Math and Applied Sciences</option>
+                        </select>
+                    </div>
+
+                    <!--Department-->
+                    <div>
+                        <label for="dept">Asset Department</label><br>
+                        <!--dynamically insert departments according to selected faculty-->
+                        <select name="dept" id="dynamic-departments" class="asset-detail"></select>
+                    </div>
+
+                    <!--Asset status-->
+                    <div>
+                        <label for="status">Asset Status</label><br>
+                        <select name="status" id="" class="asset-detail">
+                            <option value=""></option>
+                            <option value="active">Active</option>
+                        </select>
+                    </div>
+
+                    <!--Acquired date-->
+                    <div>
+                        <label for="date">Date Acquired</label><br>
+                        <input type="date" name="date" id="" class="asset-detail">
+                    </div>
+
+                    <!--Components-->
+                    <div class="components">
+                        <div>
+                            <h3>Add all asset components</h3>
+                        </div>
+                        <div>
+                            <div class="asset-component-buttons">
+                                <div>
+                                    <input type="text" name="components[]" id="" placeholder="Enter asset component here..." class="asset-detail">
+                                </div>
+
+                                <div>
+                                    <button type="button" class="add-component-button">Add component</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Show all added components here...-->
+
+                    <!--Service plans-->
+                    <div>
+                        <label for="schedules">Select maintenance schedule</label><br>
+                        <select name="schedule" id="" class="asset-detail">
+                            <option value=""></option>
+                            <option value="quaterly">Quaterly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+
+                    <!--Submit new asset-->
+                    <div>
+                        <input type="submit" value="Submit new asset capture" id="submit-new">
+                    </div>
+                </form>
+
+                <!--Show results-->
+                <div class="submit-results">
+                    <div class="" id="submit-message"></div>
+                    <div class="close-results">
+                        <button type="button">Close</button>
+                    </div>
+                </div>
+            </div>
+
+            <!--Tab content child View All ssets-->
+            <div class="tab-content-child" id="view-all-assets">
+                <form action="" method="get" id="view-all-assets-form">
+                    <div><h1>View all assets</h1></div>
+
+                    <div>
+                        <input type="submit" value="Click here to get a list of all assets">
+                    </div>
+
+                    <div>
+                        <table id="asset-table">
+                            <!--Row of table fields-->
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Faculty</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Components</th>
+                                    <th>Schedule</th>
+                                </tr>
+                            </thead>
+                            <!--Show retrieved assets here-->
+                            <tbody id="asset-table-body"></tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+
+            <!--View assets by filtering with faculty-->
+            <div class="tab-content-child" id="asset-query">
+                <div>
+                    <h1>Filter assets by Faculty</h1>
+                </div>
+
+                <div>
+                    <label for="faculty">Choose asset faculty</label><br>
+                    <select name="faculty" id="filter">
+                        <option value=""></option>
+                        <option value="computing">Faculty of Computing and Informatics</option>
+                        <option value="engineering">Faculty of Engineering</option>
+                        <option value="math">Faculty of Math and Applied Sciences</option>
+                    </select>
+                </div>
+
+                <!--display filtered assets here-->
+                <div>
+                    <table id="filter-asset-table">
+                        <!--Row of table fields-->
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Faculty</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Components</th>
+                                <th>Schedule</th>
+                            </tr>
+                        </thead>
+                        <!--Show retrieved assets here-->
+                        <tbody id="filter-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!--Manage assets-->
+            <div class="tab-content-child" id="asset-management">
+                <div>
+                    <h1>Asset management Tab</h1>
+                </div>
+
+                <div class="management-buttons-parent">
+                    <div><button type="button" class="manage-button" id="update-asset">Update asset</button></div>
+                    <div><button type="button" class="manage-button" id="delete-asset">Delete asset</button></div>
+                </div>
+
+                <div class="management-task-parent">
+                    <div class="asset-management-task" id="update-asset">
+                        <!--Choose asset management filter-->
+                        <div class="asset-filter-parameter">
+                            <div>
+                                <label for="">Select asset management filter</label><br>
+                                <select name="" id="management-filter-value">
+                                    <option value=""></option>
+                                    <option value="assetId">Select asset by id</option>
+                                    <option value="assetFaculty">Select assets by faculty</option>
+                                    <option value="all">Select all assets</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <button>Submit Filter</button>
+                            </div>
+                        </div>
+    
+                        <div id="filter-input-parent">
+                            <!--id filter input-->
+                            <div id="assetId">
+                                <input type="text" name="" id="assetId-value" placeholder="Enter asset id here e.q 001" class="param-filter-value">
+                            </div>
+    
+                            <!--asset faculty filter-->
+                            <div id="assetFaculty">
+                                <label for="">Choose faculty</label><br>
+                                <select name="" id="" class="assetFaculty-Value">
+                                    <option value=""></option>
+                                    <option value="math">Faculty of Math and Applied Sciences</option>
+                                    <option value="engineering">Faculty of Engineering</option>
+                                    <option value="computing">Faculty of Computing and Informatics</option>
+                                </select>
+                            </div>
+
+                            <div id="">
+                                <button id="filter-button">Submit Filter</button>
+                            </div>
+                        </div>
+
+                        <!--Asset management filter display results-->
+                        <div class="management-results-filter">
+                            <div>
+                                <h1>Asset management filter results</h1>
+                            </div>
+                            <div class="collected-results"></div>
+                        </div>
+                    </div>
+
+                    <!--delete asset task-->
+                    <div class="asset-management-task" id="delete-asset">
+                        <h1>This is for deletion</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
