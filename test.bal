@@ -150,6 +150,25 @@ service on new http:Listener(8080)
         return found;
     }
 
+    resource function get selectById(@http:Query string id) returns json
+    {
+        Asset? randomTable = assetTable[id];
+        json[] byId = [];
+
+        if randomTable is Asset
+        {
+            if randomTable.id == id
+            {
+                // return the array
+                return randomTable.toJson();
+            }
+            else {
+                return byId;
+            }
+        }
+        
+    }
+
     resource function get test() returns string
     {
         return "Hello this is working";

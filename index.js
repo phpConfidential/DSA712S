@@ -432,5 +432,10 @@ document.addEventListener("DOMContentLoaded", function(){
         // call function to display filters
         var results = displayParameter(filterValue, filterValueParent);
 
+        // add an event listener to the submit filter button
+        var submitFilter = document.getElementById("submit-filter-button");
+        submitFilter.addEventListener("click", function(){
+            alert("Hello");
+        })
     })
 })
