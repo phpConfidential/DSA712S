@@ -436,6 +436,51 @@ document.addEventListener("DOMContentLoaded", function(){
         var submitFilter = document.getElementById("submit-filter-button");
         submitFilter.addEventListener("click", function(){
             alert("Hello");
+
+            if(filterValue == "assetId")
+            {
+                // get the value
+                var x = document.querySelector("#assetId-value").value;
+
+                if(x == "")
+                {
+                    alert("ASSET ID CAN NOT BE NULL");
+                }
+                else
+                {
+                    async function selectById(params) {
+                        try
+                        {
+                            url = `http://127.0.0.1:8080/selectById?id=${x}`
+                            var response = await fetch(url, {method:"GET", headers:{"Content-Type":"application/json"}});
+                            if(response.ok)
+                            {
+                                var jsonArray = await response.json();
+                                console.log(jsonArray);
+
+                                if(jsonArray.length == 0)
+                                {
+                                    alert("No asset is found by that ID");
+                                }
+                                else
+                                {
+
+                                }
+                            }
+                            else
+                            {
+                                console.log("The status is not 200"+ error);
+                            }
+                        }
+                        catch(error)
+                        {
+                            console.log("AN ERROR OCCURED...."+error)
+                        }
+                    }
+
+                    selectById();
+                }
+            }
         })
     })
 })
