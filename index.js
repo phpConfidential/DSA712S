@@ -15,7 +15,11 @@ $(document).ready(function(){
 
         // create input field
         var inputField = $("<input readonly type=text name='components[]' class='asset-detail'>");
-        inputField.val("Hello");
+
+        // get the value entered
+        var entedValue = $("#entered-comp").val();
+        console.log(entedValue)
+        inputField.val(entedValue);
 
         inputParent.append(inputField);
         compParent.append(inputParent);
@@ -94,6 +98,7 @@ document.addEventListener("DOMContentLoaded", function(){
     function showDefault(contentClass)
     {
         var content = document.querySelectorAll(contentClass);
+        console.log(content);
 
         for(var i = 0; i < content.length; i++)
         {
@@ -185,7 +190,7 @@ document.addEventListener("DOMContentLoaded", function(){
             }
             else
             {
-                 elements[i].classList.remove("active");
+                elements[i].classList.remove("active");
             }
         }
     }
@@ -224,7 +229,8 @@ document.addEventListener("DOMContentLoaded", function(){
     // call function to only show default tab content
     showDefault('.tab-content-child');
     showDefault('.asset-management-task');
-
+    showDefault('.workorderType');
+    
     // add active class by default
     addActive(".manage-button");
     addActive(".action-button");
@@ -241,6 +247,7 @@ document.addEventListener("DOMContentLoaded", function(){
             
             // get tab content child elements
             var tabContent = document.querySelectorAll('.tab-content-child');
+
 
             // call function to display tab when button is clicked
             displayTab(tabButtons, tabContent, idValue);
@@ -413,9 +420,11 @@ document.addEventListener("DOMContentLoaded", function(){
             console.log(idValue);
 
             var magementTask = document.querySelectorAll(".asset-management-task");
+            var workorderType = document.querySelectorAll('.workorderType');
 
             // call function to display tab when the button is clicked
             displayTab(manageButtons, magementTask, idValue);
+            displayTab(manageButtons, workorderType, idValue);
         })
     };
 
@@ -435,7 +444,6 @@ document.addEventListener("DOMContentLoaded", function(){
         // add an event listener to the submit filter button
         var submitFilter = document.getElementById("submit-filter-button");
         submitFilter.addEventListener("click", function(){
-            alert("Hello");
 
             if(filterValue == "assetId")
             {
@@ -464,7 +472,11 @@ document.addEventListener("DOMContentLoaded", function(){
                                 }
                                 else
                                 {
-
+                                    // show data to the front end
+                                    var htmlContent = `<form method='post>
+                                        <div><input type='text' value=${jsonArray[0]["id"]}></div>
+                                    </form>'`
+                                    document.querySelector("#fetched").innerHTML = htmlContent;
                                 }
                             }
                             else
@@ -482,5 +494,91 @@ document.addEventListener("DOMContentLoaded", function(){
                 }
             }
         })
-    })
+    });
+
+    // new workOrder function
+    var workOrder = document.querySelector("#new-workOrder-Form");
+    workOrder.addEventListener("submit", async function(event){
+        // prevent default
+        event.preventDefault();
+
+        console.log(document.getElementById("workOrderId").value);
+        var workOrderObject = {
+            id:document.querySelector("#workOrderId").value,
+            status:document.querySelector("#workOrderStatus").value,
+            serviceDate:document.querySelector("#serviceDate").value,
+            dueDate:document.querySelector("#dueDate").value,
+            description:document.querySelector("#description").value
+        };
+        try
+        {
+
+            var url = "http://127.0.0.1:8080/newWorkOrder";
+
+            var responseObject = await fetch(url, {method:"POST", headers:{"Content-Type": "application/json"}, body:JSON.stringify(workOrderObject)});
+
+            if(responseObject.ok)
+            {
+                // get the returned data
+                var serverResponse = await responseObject.text();
+                if(serverResponse == "true")
+                {
+                    // remove the content
+                    var content = document.querySelector("#workOrder-statusUpdate");
+                    content.textContent = "";
+                    content.textContent =  "New work order added successfully";
+                    content.style.backgroundColor = "green";
+                }
+                else
+                {
+                    var content = document.querySelector("#workOrder-statusUpdate");
+                    content.textContent = "";
+                    content.textContent =  "Failed to add new work order. Asset ID does not exist";
+                    content.style.backgroundColor = "red";
+                }
+            }
+        }
+        catch(error)
+        {
+            console.log("An error has occured: ", error);
+        }
+    });
+
+    // update work order function
+    var updateWorkOrder = document.querySelector("#update-workOrderForm");
+    updateWorkOrder.addEventListener("submit", async function(event){
+        event.preventDefault();
+
+        var updateObject = {
+            id:document.querySelector("#updateId").value,
+            status:document.querySelector("#updateStatus").value
+        };
+
+        try
+        {
+            var url = "http://127.0.0.1:8080/updateWorkOrder";
+
+            var response = await fetch (url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(updateObject)});
+            if(response.ok)
+            {
+                var serverText = await response.text();
+                console.log(serverText);
+                var succes = serverText == "true"? true:false;
+
+                if(succes)
+                {
+                    alert("Updated successfully");
+                }
+                else
+                {
+                    alert("Incorrect Asset ID or there are no work orders to update");
+                }
+            }
+        }
+        catch(error)
+        {
+            console.log("An error has occured: ", error);
+        }
+
+    });
 })

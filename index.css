@@ -28,7 +28,7 @@ body
 {
     width: 20%;
 }
-.tab-button-parent button, .management-buttons-parent button
+.tab-button-parent button, .management-buttons-parent button, .work-orders-button-parent button
 {
     display: block;
     width: 100%;
@@ -40,7 +40,7 @@ body
     transition-duration: 1s;
     transition-timing-function: ease;
 }
-.tab-button-parent button:hover, .management-buttons-parent button:hover
+.tab-button-parent button:hover, .management-buttons-parent button:hover, .work-orders-button-parent button:hover
 {
     background-color: rgba(0,0,255,1);
     color: white;
@@ -50,16 +50,16 @@ body
 {
     background-color: burlywood;
 }
-.asset-component-buttons, .display-components, .submit-results, .management-buttons-parent, .asset-filter-parameter
+.asset-component-buttons, .display-components, .submit-results, .management-buttons-parent, .asset-filter-parameter, .work-orders-button-parent
 {
     display: flex;
     justify-content: space-between;
 }
-.asset-component-buttons div, .display-components div, .submit-results div, .management-buttons-parent div, .asset-filter-parameter div
+.asset-component-buttons div, .display-components div, .submit-results div, .management-buttons-parent div, .asset-filter-parameter div, .work-orders-button-parent div
 {
     width: 50%;
 }
-.asset-component-buttons button, .display-components button, .submit-results button, .management-buttons-parent button
+.asset-component-buttons button, .display-components button, .submit-results button, .management-buttons-parent button, .work-orders-button-parent button
 {
     width: 100%;
 }

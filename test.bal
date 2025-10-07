@@ -5,7 +5,7 @@ type UserData record {
     string password;
 };
 
-// define the asset table
+// create a record for Assets
 type Asset record
 {
     readonly string id;
@@ -18,6 +18,24 @@ type Asset record
     string schedule;
 };
 
+// create a record for work orders
+type WorkOrder record 
+{
+    readonly string id;
+    string status;
+    string serviceDate;
+    string dueDate;
+    string description;
+};
+
+// create update work order record
+type UpdateWorkOrder record {
+    string status;
+    string id;
+};
+
+// create an empty table
+table<WorkOrder> key(id) workOrderTable = table[];
 
 // create the first table
 table<Asset> key(id) assetTable = table [
@@ -86,6 +104,7 @@ function confirmId(string id) returns boolean
 
 service on new http:Listener(8080)
 {
+    // resource function to add all assets
     resource function post addNew(@http:Payload Asset assetDetails) returns boolean
     {
         // get id
@@ -119,6 +138,7 @@ service on new http:Listener(8080)
         }
     }
 
+    // resource function to view all assets
     resource function get viewAll() returns json
     {
         json allAssets = assetTable.toJson();
@@ -126,6 +146,7 @@ service on new http:Listener(8080)
         return allAssets;
     }
 
+    // resource function to view assets by faculty
     resource function get facultyFilter(@http:Query string filter) returns json
     {
         // create an empty JSON array
@@ -150,6 +171,7 @@ service on new http:Listener(8080)
         return found;
     }
 
+    //
     resource function get selectById(@http:Query string id) returns json
     {
         Asset? randomTable = assetTable[id];
@@ -170,6 +192,61 @@ service on new http:Listener(8080)
             return byId;
         }
         
+    }
+
+    // resource function to add new work orders
+    resource function post newWorkOrder(@http:Payload WorkOrder workOrderDetails) returns boolean
+    {
+        // get the id from the work order
+        string receivedId = workOrderDetails.id;
+
+        boolean exist = confirmId(receivedId);
+
+        if exist
+        {
+            // create a record of the work order details
+            WorkOrder newWorkOrder = {
+                id: workOrderDetails.id,
+                status: workOrderDetails.status,
+                serviceDate: workOrderDetails.serviceDate,
+                dueDate: workOrderDetails.dueDate,
+                description: workOrderDetails.description
+            };
+
+            // add work order to the table
+            workOrderTable.put(newWorkOrder);
+            io:println(workOrderTable);
+
+            return true;
+        }
+        return false;
+    }
+
+    // resource function to update work order
+    resource function post updateWorkOrder(@http:Payload UpdateWorkOrder update) returns boolean
+    {
+        // check if it exists
+        boolean exists = confirmId(update.id);
+        if exists
+        {
+            // check if there are work orders
+            int count = workOrderTable.length();
+
+            if(count > 0)
+            {
+                // get table by asset id
+                WorkOrder? myTable = workOrderTable[update.id];
+
+                if myTable is WorkOrder
+                {
+                    // change the status
+                    myTable.status = update.status;
+                    return true;
+                }
+            }
+            return false;
+        }
+        return false;
     }
 
     resource function get test() returns string

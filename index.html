@@ -28,6 +28,7 @@
             <button class="action-button" id="view-all-assets">View all assets</button>
             <button class="action-button" id="asset-query">Asset queries</button>
             <button class="action-button" id="asset-management">Asset management</button>
+            <button class="action-button" id="asset-workorders">Work Orders</button>
         </div>
 
         <div class="tab-content-parent">
@@ -41,19 +42,19 @@
                     <!--Asset ID-->
                     <div>
                         <label for="assetTag">Asset ID</label><br>
-                        <input type="text" name="id" id="" placeholder="Enter asset Tag here..." class="asset-detail">
+                        <input type="text" name="id" id="" placeholder="Enter asset Tag here..." class="asset-detail" required>
                     </div>
                     
                     <!--Asset name-->
                     <div>
                         <label for="assetName">Asset Name</label><br>
-                        <input type="text" name="name" id="" placeholder="Enter asset name here..." class="asset-detail">
+                        <input type="text" name="name" id="" placeholder="Enter asset name here..." class="asset-detail" required>
                     </div>
 
                     <!--Faculty name-->
                     <div>
                         <label for="faculty">Asset Faculty</label><br>
-                        <select name="faculty" id="select-faculty" onchange="showDepartments()" class="asset-detail">
+                        <select name="faculty" id="select-faculty" onchange="showDepartments()" class="asset-detail" required>
                             <option value=""></option>
                             <option value="computing">Faculty of Computing and Informatics</option>
                             <option value="engineering">Engineering</option>
@@ -65,13 +66,13 @@
                     <div>
                         <label for="dept">Asset Department</label><br>
                         <!--dynamically insert departments according to selected faculty-->
-                        <select name="dept" id="dynamic-departments" class="asset-detail"></select>
+                        <select name="dept" id="dynamic-departments" class="asset-detail" required></select>
                     </div>
 
                     <!--Asset status-->
                     <div>
                         <label for="status">Asset Status</label><br>
-                        <select name="status" id="" class="asset-detail">
+                        <select name="status" id="" class="asset-detail" required>
                             <option value=""></option>
                             <option value="active">Active</option>
                         </select>
@@ -80,7 +81,7 @@
                     <!--Acquired date-->
                     <div>
                         <label for="date">Date Acquired</label><br>
-                        <input type="date" name="date" id="" class="asset-detail">
+                        <input type="date" name="date" id="" class="asset-detail" required>
                     </div>
 
                     <!--Components-->
@@ -91,7 +92,7 @@
                         <div>
                             <div class="asset-component-buttons">
                                 <div>
-                                    <input type="text" name="components[]" id="" placeholder="Enter asset component here..." class="asset-detail">
+                                    <input type="text" name="components[]" id="entered-comp" placeholder="Enter asset component" class="asset-detail" required>
                                 </div>
 
                                 <div>
@@ -105,7 +106,7 @@
                     <!--Service plans-->
                     <div>
                         <label for="schedules">Select maintenance schedule</label><br>
-                        <select name="schedule" id="" class="asset-detail">
+                        <select name="schedule" id="" class="asset-detail" required>
                             <option value=""></option>
                             <option value="quaterly">Quaterly</option>
                             <option value="yearly">Yearly</option>
@@ -253,14 +254,103 @@
                             <div>
                                 <h1>Asset management filter results</h1>
                             </div>
-                            <div class="collected-results"></div>
-                            <div id=""></div>
+                            
+                            <!--show results in a table format-->
+                            <div>
+                                <table>
+                                    
+                                </table>
+                            </div>
                         </div>
                     </div>
 
                     <!--delete asset task-->
                     <div class="asset-management-task" id="delete-asset">
                         <h1>This is for deletion</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!--Manage asset work orders-->
+            <div class="tab-content-child" id="asset-workorders">
+                <div class="work-orders-button-parent">
+                    <div><button type="button" class="manage-button" id="new-workorder">New Work order</button></div>
+                    <div><button type="button" class="manage-button" id="update-workorder">Update Work order</button></div>
+                </div>
+
+                <div class="work-order-parent">
+                    <div class="workorderType" id="new-workorder">
+                        <form action="" method="post" id="new-workOrder-Form">
+                            <div>
+                                <h1>Create a new work order</h1>
+                            </div>
+                            
+                            <!--Asset id-->
+                            <div>
+                                <label for="workorder-assetId">Asset id</label><br>
+                                <input type="text" id="workOrderId" placeholder="Enter asset id here e.q 001" class="workOrderInfo" required>
+                            </div>
+
+                            <!--Asset status-->
+                            <div class="">
+                                <label for="workorder-assetStatus">Select work order status</label><br>
+                                <select id="workOrderStatus" class="workOrderInfo" required>
+                                    <option value=""></option>
+                                    <option value="active">Active</option>
+                                </select>
+                            </div>
+
+                            <!--Service date-->
+                            <div>
+                                <label for="service-date">Service date</label><br>
+                                <input type="date" id="serviceDate" class="workOrderInfo" required>
+                            </div>
+
+                            <!--Service due date-->
+                            <div>
+                                <label for="service-dueDate">Service due date</label><br>
+                                <input type="date" name="" id="dueDate" class="workOrderInfo" required>
+                            </div>
+
+                            <!--Work order service description-->
+                            <div class="">
+                                <textarea name="" id="description" placeholder="Service description i.e what needs fixing" class="workOrderInfo" required></textarea>
+                            </div>
+
+                            <!--submit button for the work order-->
+                            <div>
+                                <input type="submit" value="Submit Workorder">
+                            </div>
+                            <!--add work order update-->
+                            <div id="workOrder-statusUpdate"></div>
+                        </form>
+                    </div>
+
+                    <!--Update work order progress-->
+                    <div class="workorderType" id="update-workorder">
+                        <form action="" method="post" id="update-workOrderForm">
+                            <div>
+                                <h1>Update asset work order progress</h1>
+                            </div>
+
+                            <div>
+                                <label for="update-workorder-assetID">Asset id</label><br>
+                                <input type="text" name="" id="updateId" placeholder="Enter the asset id e.q 001" required>
+                            </div>
+
+                            <div>
+                                <label for="">Update work order status</label><br>
+                                <select name="" id="updateStatus" required>
+                                    <option value=""></option>
+                                    <option value="in-progress">In progress</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <input type="submit" value="Submit work order update">
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
